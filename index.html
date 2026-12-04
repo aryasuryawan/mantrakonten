@@ -5,32 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Muhamad Arya Kurniawan">
 <title>Prompt Builder: Rakit Prompt AI dari Pilihan</title>
+<link rel="icon" href="logo-mantra-content.png">
+<meta name="theme-color" content="#FBF3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0C28" media="(prefers-color-scheme: dark)">
 <style>
 :root{
-  --bg:#EEF2F5; --surface:#FFFFFF; --ink:#12202B; --muted:#586775; --line:#D3DCE3;
-  --accent:#0F766E; --accent-ink:#FFFFFF; --field:#F7F9FB; --warn:#9A3412;
+  --bg:#FBF3EC; --surface:#FFFFFF; --ink:#151238; --muted:#5B5878; --line:#E8D8CB;
+  --accent:#151238; --accent-ink:#FFFFFF; --hi:#FF4D5E; --field:#FFF8F2; --warn:#9A3412; --logo-bg:transparent;
   --radius:10px;
   --font:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0E161C; --surface:#16212A; --ink:#E7EEF3; --muted:#9AAAB6; --line:#2A3945;
-    --accent:#2DB5A8; --accent-ink:#06201D; --field:#1B2833; --warn:#FDBA74; }
+  :root{ --bg:#0E0C28; --surface:#171440; --ink:#F6E9DF; --muted:#B6B1D6; --line:#2E2A63;
+    --accent:#FF4D5E; --accent-ink:#151238; --hi:#FF6F7D; --field:#1E1A4D; --warn:#F7C699; --logo-bg:#FBF3EC; }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 48px}
 header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
-h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.01em}
+h1{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.01em}
+.brand{display:inline-flex;align-items:center;background:var(--logo-bg);border-radius:12px;padding:4px 8px;margin:0 0 6px -8px}
+.brand img{display:block;height:60px;width:auto;max-width:100%}
+.brand-fb{font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.brand-fb b{color:var(--hi)}
 .sub{margin:4px 0 0;color:var(--muted);max-width:52ch}
 .datatools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .status{font-size:13px;color:var(--muted);flex-basis:100%;text-align:right}
 .status.err{color:var(--warn)}
 button,select,input[type=text]{font:inherit;color:inherit}
 .btn{border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:8px;cursor:pointer}
-.btn:hover{border-color:var(--accent)}
+.btn:hover{border-color:var(--hi)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:960px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}#tab-single .result,#tab-series .side{position:sticky;top:16px}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
@@ -55,7 +62,7 @@ button,select,input[type=text]{font:inherit;color:inherit}
 .s{background:color-mix(in srgb,var(--c) 20%,transparent);border-radius:4px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .s.empty{background:transparent;outline:1px dashed var(--muted);color:var(--muted)}
 .copy{border:1px solid var(--line);background:var(--surface);padding:4px 11px;border-radius:7px;cursor:pointer;font-size:13px}
-.copy:hover{border-color:var(--accent)}
+.copy:hover{border-color:var(--hi)}
 .copy.done{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 details{margin-top:18px}
 summary{cursor:pointer;font-weight:600}
@@ -63,7 +70,7 @@ summary{cursor:pointer;font-weight:600}
 .author{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .tabs{display:flex;gap:4px;margin:0 0 16px;border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:transparent;padding:10px 16px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--hi)}
 [hidden]{display:none!important}
 .field{margin-bottom:14px}
 .field>label{display:block;font-weight:600;margin-bottom:5px}
@@ -72,7 +79,7 @@ input[type=number],.field select{padding:7px 9px;border:1px solid var(--line);bo
 .field select{width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:var(--surface);padding:4px 10px;border-radius:999px;cursor:pointer;font-size:13px}
-.chip:hover{border-color:var(--accent)}
+.chip:hover{border-color:var(--hi)}
 .chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .check{display:flex;gap:8px;align-items:flex-start;margin:8px 0;cursor:pointer}
 .check input{margin-top:4px}
@@ -84,22 +91,36 @@ input[type=number],.field select{padding:7px 9px;border:1px solid var(--line);bo
 .need small{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:6px}
 .needsub{margin:4px 0 12px;color:var(--muted)}
 .bar{display:flex;gap:3px;margin:4px 0 12px}
-.bar div{flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:color-mix(in srgb,var(--accent) 22%,var(--field));border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;overflow:hidden}
+.bar div{flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:color-mix(in srgb,var(--hi) 22%,var(--field));border:1px solid color-mix(in srgb,var(--hi) 55%,var(--line));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;overflow:hidden}
 .cmp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
 .cmp span{font-size:12.5px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
-.cmp span.on{color:var(--ink);border-color:var(--accent);font-weight:600}
+.cmp span.on{color:var(--ink);border-color:var(--hi);font-weight:600}
 .warnbox{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px 12px;margin-bottom:12px}
-.clip{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:9px;background:var(--surface);padding:13px 14px;margin-bottom:12px}
+.clip{border:1px solid var(--line);border-left:5px solid var(--hi);border-radius:9px;background:var(--surface);padding:13px 14px;margin-bottom:12px}
 .clip-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
 .clip-head b{font-size:16px}
 .clip-head .meta{color:var(--muted);font-size:13px}
 .clip textarea{width:100%;min-height:58px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);resize:vertical;font:inherit;margin:2px 0 8px}
-.clip textarea.edited{border-color:var(--accent)}
+.clip textarea.edited{border-color:var(--hi)}
 .clip .lbl{font-size:12.5px;color:var(--muted)}
 .clip-actions{display:flex;gap:8px;margin-top:8px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.drop{outline:3px dashed var(--accent);outline-offset:-6px}
+.spacepick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:132px;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+.spacepick button{height:28px;border:1px dashed var(--line);border-radius:5px;background:transparent;cursor:pointer;padding:0}
+.spacepick button:hover{border-color:var(--c)}
+.spacepick button[aria-pressed=true]{background:var(--c);border:1px solid var(--c)}
+.spacecol{display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:13.5px}
+.spacecol .cur{color:var(--muted)}
+.refs{border-top:1px solid var(--line);padding:10px 0 2px}
+.refs-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.refs-head b{display:flex;align-items:center;gap:8px;margin-right:auto}
+.ref{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,.9fr) auto;gap:6px;align-items:center;margin-top:8px}
+.ref .th{width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--field) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--muted)}
+.ref input,.ref select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--field)}
+.ref .note{grid-column:2 / -1}
+@media(max-width:640px){.ref{grid-template-columns:44px minmax(0,1fr) auto}.ref .rolecell{grid-column:2 / -1}}
+.drop{outline:3px dashed var(--hi);outline-offset:-6px}
 .sr{position:absolute;left:-9999px}
 </style>
 </head>
@@ -107,6 +128,10 @@ input[type=number],.field select{padding:7px 9px;border:1px solid var(--line);bo
 <div class="wrap" id="app">
   <header>
     <div>
+      <a class="brand" href="" onclick="return false" aria-label="Mantra Konten">
+        <img src="logo-mantra-content.png" alt="Mantra Konten" onerror="this.hidden=true;document.getElementById('brandFb').hidden=false">
+        <span class="brand-fb" id="brandFb" hidden>Mantra <b>Konten</b></span>
+      </a>
       <h1>Prompt Builder</h1>
       <p class="author">Dibuat oleh <strong>Muhamad Arya Kurniawan</strong></p>
       <p class="sub">Pilih subjek, aksi, setting, gaya, cahaya, kamera, dan rasio. Prompt tersusun otomatis dalam bahasa Inggris atau Indonesia.</p>
@@ -135,6 +160,25 @@ input[type=number],.field select{padding:7px 9px;border:1px solid var(--line);bo
         </div>
       </div>
       <div id="rows"></div>
+      <div class="row" style="--c:#0369A1">
+        <label id="lbl-space"><span class="dot"></span>Ruang Teks</label>
+        <div class="spacepick" id="spacePick" role="group" aria-labelledby="lbl-space"></div>
+        <div class="spacecol">
+          <button type="button" class="copy" id="spaceNone">Tanpa ruang teks</button>
+          <span class="cur" id="spaceCur" aria-live="polite"></span>
+        </div>
+        <div class="hint">Pilih posisi area kosong untuk teks atau judul. Subjek otomatis digeser ke sisi berlawanan.</div>
+      </div>
+      <div class="refs" style="--c:#4D7C0F">
+        <div class="refs-head">
+          <b id="lbl-ref"><span class="dot"></span>Gambar rujukan</b>
+          <button type="button" class="copy" id="refAdd">Pilih gambar</button>
+          <button type="button" class="copy" id="refManual">Tambah manual</button>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:4px">Gambar diacu di prompt lewat nama file-nya. Gambar tidak diunggah ke mana pun, hanya nama file yang dibaca. Unggah sendiri file yang sama di aplikasi AI.</div>
+        <div id="refList" role="list" aria-labelledby="lbl-ref"></div>
+        <input type="file" id="refFile" accept="image/*" multiple class="sr" tabindex="-1" aria-label="Pilih gambar rujukan">
+      </div>
       <div class="actions">
         <button class="btn" id="btnRandom" type="button">Acak</button>
         <button class="btn" id="btnExample" type="button">Contoh awal</button>
@@ -352,10 +396,31 @@ const ELEMENTS = [
 ];
 const EXAMPLE = {tipe:'Video', sel:{'Subjek':'Es kopi susu','Aksi':'Dituang perlahan','Setting':'Kafe hangat','Gaya Visual':'Sinematik komersial','Cahaya':'Cahaya pagi lembut','Kamera':'Close-up makro','Rasio':'9:16 (Reels/TikTok/Shorts)','Keterangan':'Palet warna hangat','Negative Prompt':'Video'}};
 
-const EXTRA={'Adegan':'#0891B2','Kontinuitas':'#4F46E5'};
+const EXTRA={'Adegan':'#0891B2','Kontinuitas':'#4F46E5','Ruang Teks':'#0369A1','Rujukan':'#4D7C0F'};
+const SPACE={
+ tl:{lab:'Kiri atas',   en:'the top left',      id:'kiri atas',    sEn:'toward the lower right',          sId:'ke arah kanan bawah'},
+ tc:{lab:'Tengah atas', en:'the top center',    id:'tengah atas',  sEn:'in the lower half of the frame',  sId:'di bagian bawah frame'},
+ tr:{lab:'Kanan atas',  en:'the top right',     id:'kanan atas',   sEn:'toward the lower left',           sId:'ke arah kiri bawah'},
+ ml:{lab:'Tengah kiri', en:'the middle left',   id:'tengah kiri',  sEn:'on the right side of the frame',  sId:'di sisi kanan frame'},
+ c: {lab:'Tengah',      en:'the center',        id:'tengah',       sEn:'',                                sId:''},
+ mr:{lab:'Tengah kanan',en:'the middle right',  id:'tengah kanan', sEn:'on the left side of the frame',   sId:'di sisi kiri frame'},
+ bl:{lab:'Kiri bawah',  en:'the bottom left',   id:'kiri bawah',   sEn:'toward the upper right',          sId:'ke arah kanan atas'},
+ bc:{lab:'Tengah bawah',en:'the bottom center', id:'tengah bawah', sEn:'in the upper half of the frame',  sId:'di bagian atas frame'},
+ br:{lab:'Kanan bawah', en:'the bottom right',  id:'kanan bawah',  sEn:'toward the upper left',           sId:'ke arah kiri atas'},
+};
+function spaceText(){
+  const p=SPACE[state.space]; if(!p) return '';
+  if(state.lang==='EN') return `Leave clean empty space at ${p.en} of the frame for text`+(p.sEn?`, with the subject placed ${p.sEn}`:'')+'.';
+  return `Sisakan ruang kosong yang bersih di ${p.id} frame untuk teks`+(p.sId?`, dengan subjek ditempatkan ${p.sId}`:'')+'.';
+}
+// Keterangan yang sudah bicara soal ruang kosong dilewati kalau posisi ruang teks dipilih (supaya tidak dobel)
+function ketText(){
+  const k=val('Keterangan'); if(!k) return '';
+  return (state.space && /empty space|ruang kosong/i.test(k)) ? '' : k;
+}
 const colorOf=k=>{const e=ELEMENTS.find(x=>x.k===k);return e?e.c:EXTRA[k];};
 let data = {};          // {Elemen: [{label,en,id}]}
-let state = {tipe:'Video', lang:'EN', sel:{}, manual:{}};
+let state = {tipe:'Video', lang:'EN', sel:{}, manual:{}, space:'', refs:[]};
 
 /* ---------- parsing ---------- */
 function detectDelim(line){
@@ -447,6 +512,7 @@ function mainSegs(){
   const L=state.lang, segs=[], P=(t,k)=>segs.push({t,k});
   const v=Object.fromEntries(ELEMENTS.map(e=>[e.k,val(e.k)]));
   const subj=v['Subjek'];
+  refSegs(segs);
   if(L==='EN'){
     const type = state.tipe==='Gambar'?'photo':'video';
     const style=v['Gaya Visual'];
@@ -463,7 +529,9 @@ function mainSegs(){
   if(v['Setting']){ P(' '); P(v['Setting'],'Setting'); }
   for(const k of ['Cahaya','Kamera','Rasio']) if(v[k]){ P(', '); P(v[k],k); }
   P('.');
-  if(v['Keterangan']){ P(' '); P(dot(cap(v['Keterangan'])),'Keterangan'); }
+  const ket=ketText();
+  if(ket){ P(' '); P(dot(cap(ket)),'Keterangan'); }
+  if(state.space){ P(' '); P(spaceText(),'Ruang Teks'); }
   return segs;
 }
 function negText(){ return val('Negative Prompt'); }
@@ -501,8 +569,18 @@ function setData(text, label){
     return true;
   }catch(err){ setStatus('Gagal memuat data. '+err.message, true); return false; }
 }
-function applySel(sel){
-  state.manual={}; state.sel={...sel}; buildRows(); render();
+function applySel(sel,space=''){
+  state.manual={}; state.sel={...sel}; state.space=space; buildRows(); renderSpace(); render();
+}
+function buildSpace(){
+  const host=$('#spacePick'); host.style.setProperty('--c','#0369A1');
+  host.innerHTML=Object.keys(SPACE).map(k=>`<button type="button" data-space="${k}" aria-pressed="false" title="${SPACE[k].lab}" aria-label="Ruang teks ${SPACE[k].lab}"></button>`).join('');
+  host.addEventListener('click',e=>{ const b=e.target.closest('[data-space]'); if(!b) return; state.space=(state.space===b.dataset.space)?'':b.dataset.space; renderSpace(); render(); });
+  $('#spaceNone').addEventListener('click',()=>{ state.space=''; renderSpace(); render(); });
+}
+function renderSpace(){
+  document.querySelectorAll('[data-space]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.space===state.space));
+  $('#spaceCur').textContent = state.space ? 'Posisi: '+SPACE[state.space].lab : 'Belum dipilih';
 }
 document.querySelectorAll('[data-tipe]').forEach(b=>b.addEventListener('click',()=>{
   state.tipe=b.dataset.tipe;
@@ -521,7 +599,8 @@ $('#btnRandom').addEventListener('click',()=>{
     const skip = !e.req && Math.random()<0.2;
     sel[e.k] = skip ? '' : arr[Math.floor(Math.random()*arr.length)].label;
   }
-  applySel(sel);
+  const ks=Object.keys(SPACE);
+  applySel(sel, Math.random()<0.6 ? ks[Math.floor(Math.random()*ks.length)] : '');
 });
 $('#btnExample').addEventListener('click',()=>{
   state.tipe=EXAMPLE.tipe;
@@ -530,6 +609,7 @@ $('#btnExample').addEventListener('click',()=>{
 });
 $('#btnClear').addEventListener('click',()=>{
   const sel={}; for(const e of ELEMENTS) sel[e.k]=e.req && data[e.k][0] ? data[e.k][0].label : '';
+  state.refs.forEach(r=>r.url&&URL.revokeObjectURL(r.url)); state.refs=[]; renderRefs();
   applySel(sel);
 });
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
@@ -556,6 +636,70 @@ $('#btnDownload').addEventListener('click',()=>{
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),500);
 });
 
+
+/* ---------- Gambar rujukan (berbasis nama file) ---------- */
+const ROLES={
+ umum:  {lab:'Rujukan umum',     en:'a general reference',                                                  id:'rujukan umum', g:null},
+ wajah: {lab:'Wajah / karakter', en:'the face reference, keeping the same face, hairstyle, and skin tone',  id:'rujukan wajah, pertahankan wajah, gaya rambut, dan warna kulit yang sama', g:/wajah|face|model|orang|person|portrait|potret/i},
+ produk:{lab:'Produk',           en:'the product reference, keeping its shape, color, label, and packaging unchanged', id:'rujukan produk, pertahankan bentuk, warna, label, dan kemasannya', g:/produk|product|botol|bottle/i},
+ gaya:  {lab:'Gaya visual',      en:'the style reference for look, color grading, and mood',                id:'rujukan gaya untuk tampilan, warna, dan suasana', g:/style|gaya|mood|ref-style/i},
+ latar: {lab:'Latar / lokasi',   en:'the background and location reference',                                id:'rujukan latar dan lokasi', g:/latar|background|bg|lokasi|setting/i},
+ pose:  {lab:'Pose / komposisi', en:'the pose and composition reference',                                   id:'rujukan pose dan komposisi', g:/pose|komposisi|composition/i},
+ outfit:{lab:'Pakaian / outfit', en:'the outfit reference, keeping the same clothing',                      id:'rujukan pakaian, pertahankan pakaian yang sama', g:/outfit|baju|pakaian|cloth/i},
+ logo:  {lab:'Logo / brand',     en:'the logo reference, reproduced accurately',                            id:'rujukan logo, tampilkan dengan akurat', g:/logo|brand/i},
+ awal:  {lab:'Frame awal video', en:'the first frame of the video',                                         id:'frame pertama video', g:/awal|first|start/i},
+ akhir: {lab:'Frame akhir video',en:'the last frame of the video',                                          id:'frame terakhir video', g:/akhir|last|end/i},
+};
+let refSeq=0;
+function guessRole(name){ for(const k of Object.keys(ROLES)){ const g=ROLES[k].g; if(g&&g.test(name)) return k; } return 'umum'; }
+function addRef(name,file){
+  if(state.refs.length>=10){ setStatus('Maksimal 10 gambar rujukan.', true); return; }
+  state.refs.push({id:++refSeq, name:name||'', role:guessRole(name||''), auto:true, note:'', url:file?URL.createObjectURL(file):''});
+}
+function refSegs(segs){
+  const L=state.lang, items=[];
+  state.refs.forEach((r,i)=>{
+    const nm=r.name.trim()||((L==='EN'?'image ':'gambar ')+(i+1));
+    const role=ROLES[r.role]||ROLES.umum, note=r.note.trim();
+    items.push(L==='EN' ? `Use ${nm} as ${role.en}${note?' ('+note+')':''}.` : `Gunakan ${nm} sebagai ${role.id}${note?' ('+note+')':''}.`);
+  });
+  if(!items.length) return;
+  segs.push({t:(L==='EN'?'Reference images: ':'Gambar rujukan: ')+items.join(' '),k:'Rujukan'});
+  segs.push({t:' '});
+}
+function refKeyText(){
+  return state.refs.length ? state.refs.map((r,i)=>r.name.trim()||('#'+(i+1))).join(', ') : '';
+}
+function renderRefs(){
+  const host=$('#refList');
+  host.innerHTML=state.refs.map((r,i)=>`<div class="ref" role="listitem" data-rid="${r.id}">
+    <div class="th" ${r.url?`style="background-image:url('${r.url}')"`:''} aria-hidden="true">${r.url?'':(i+1)}</div>
+    <input type="text" data-rf="name" value="${esc(r.name)}" placeholder="nama file, mis. kopi.jpg" aria-label="Nama file gambar ${i+1}">
+    <select data-rf="role" aria-label="Peran gambar ${i+1}">${Object.keys(ROLES).map(k=>`<option value="${k}"${k===r.role?' selected':''}>${ROLES[k].lab}</option>`).join('')}</select>
+    <button type="button" class="copy" data-rm="${r.id}" aria-label="Hapus gambar ${i+1}">Hapus</button>
+    <input type="text" class="note" data-rf="note" value="${esc(r.note)}" placeholder="catatan opsional, mis. ambil jaket merahnya saja" aria-label="Catatan gambar ${i+1}">
+  </div>`).join('');
+}
+$('#refAdd').addEventListener('click',()=>$('#refFile').click());
+$('#refFile').addEventListener('change',e=>{
+  [...e.target.files].forEach(f=>addRef(f.name,f)); e.target.value='';
+  renderRefs(); render();
+});
+$('#refManual').addEventListener('click',()=>{ addRef(''); renderRefs(); render(); const ins=$('#refList').querySelectorAll('[data-rf=name]'); if(ins.length) ins[ins.length-1].focus(); });
+$('#refList').addEventListener('input',e=>{
+  const t=e.target.closest('[data-rf]'); if(!t) return;
+  const r=state.refs.find(x=>x.id===Number(t.closest('.ref').dataset.rid)); if(!r) return;
+  r[t.dataset.rf]=t.value;
+  if(t.dataset.rf==='role') r.auto=false;
+  if(t.dataset.rf==='name' && r.auto){ r.role=guessRole(r.name); t.closest('.ref').querySelector('[data-rf=role]').value=r.role; }
+  render();
+});
+$('#refList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rm]'); if(!b) return;
+  const i=state.refs.findIndex(x=>x.id===Number(b.dataset.rm)); if(i<0) return;
+  if(state.refs[i].url) URL.revokeObjectURL(state.refs[i].url);
+  state.refs.splice(i,1); renderRefs(); render();
+});
 
 /* ---------- Prompt Berseri ---------- */
 // Alur cerita: tiap adegan = [label, EN, ID, kamera EN, kamera ID]; {s} diganti subjek.
@@ -632,6 +776,7 @@ function beatText(b){
 function clipSegs(i,n,d,b,sceneText){
   const L=state.lang, segs=[], P=(t,k)=>segs.push({t,k});
   const v=k=>val(k), style=v('Gaya Visual'), subj=v('Subjek');
+  refSegs(segs);
   if(L==='EN'){
     P(style?(/^[aeiou]/i.test(style)?'An ':'A '):'A ');
     if(style){ P(style,'Gaya Visual'); P(' '); }
@@ -649,7 +794,9 @@ function clipSegs(i,n,d,b,sceneText){
   if(cam){ P(L==='EN'?' Camera: ':' Kamera: '); P(dot(cam),'Kamera'); }
   const lr=[v('Cahaya'),v('Rasio')].filter(Boolean);
   if(lr.length){ P(' '); lr.forEach((t,j)=>{ if(j) P(', '); P(j===0?cap(t):t, j===0&&v('Cahaya')?'Cahaya':'Rasio'); }); P('.'); }
-  if(v('Keterangan')){ P(' '); P(dot(cap(v('Keterangan'))),'Keterangan'); }
+  const ket=ketText();
+  if(ket){ P(' '); P(dot(cap(ket)),'Keterangan'); }
+  if(state.space){ P(' '); P(spaceText(),'Ruang Teks'); }
   const link=[];
   if(i>0) link.push(L==='EN'?'Continue seamlessly from the previous clip with the same subject, setting, lighting, and color grading.':'Lanjutkan dengan mulus dari klip sebelumnya dengan subjek, setting, pencahayaan, dan warna yang sama.');
   if(n>1) link.push(i<n-1?(L==='EN'?'End on a steady frame that leads smoothly into the next scene.':'Akhiri dengan frame yang stabil agar mudah disambung ke adegan berikutnya.'):(L==='EN'?'End on a clean final frame.':'Akhiri dengan frame penutup yang bersih.'));
@@ -661,8 +808,8 @@ function clipSegs(i,n,d,b,sceneText){
 function renderSeries(){
   const pl=plan(), need=$('#need'), sub=$('#needSub'), bar=$('#bar'), cmp=$('#cmp'), clips=$('#clips'), negB=$('#negBlock');
   // kunci konsistensi
-  $('#keys').innerHTML = ['Subjek','Setting','Gaya Visual','Cahaya','Rasio','Keterangan','Negative Prompt'].map(k=>{
-    const v=val(k); return `<div class="k" style="--c:${colorOf(k)}"><b><span class="dot"></span>${k}</b><span class="v">${v?esc(state.manual[k]&&state.manual[k].trim()?state.manual[k].trim():state.sel[k]):'-'}</span></div>`;
+  $('#keys').innerHTML = ['Subjek','Setting','Gaya Visual','Cahaya','Rasio','Keterangan','Ruang Teks','Rujukan','Negative Prompt'].map(k=>{
+    const v=k==='Ruang Teks'?(state.space?SPACE[state.space].lab:''):k==='Rujukan'?refKeyText():val(k); return `<div class="k" style="--c:${colorOf(k)}"><b><span class="dot"></span>${k}</b><span class="v">${v?esc((k==='Ruang Teks'||k==='Rujukan')?v:(state.manual[k]&&state.manual[k].trim()?state.manual[k].trim():state.sel[k])):'-'}</span></div>`;
   }).join('');
   document.querySelectorAll('[data-chips]').forEach(g=>{
     const cur=Number($('#'+g.dataset.chips).value);
@@ -752,6 +899,7 @@ $('#dlAll').addEventListener('click',()=>{
 
 /* ---------- start ---------- */
 state.sel = {...EXAMPLE.sel};
+buildSpace(); renderSpace();
 setData(DEFAULT_CSV, 'Data bawaan');
 // Jika halaman dibuka lewat server lokal dan data-prompt.csv ada di folder yang sama, pakai berkas itu.
 if(location.protocol==='http:'||location.protocol==='https:'){
