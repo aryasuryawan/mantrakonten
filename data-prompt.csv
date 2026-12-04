@@ -1,0 +1,90 @@
+﻿Elemen,Pilihan,EN,ID
+Subjek,Es kopi susu,a glass of iced milk coffee with ice cubes,segelas es kopi susu dengan es batu
+Subjek,Jus jeruk segar,a tall glass of fresh orange juice,segelas tinggi jus jeruk segar
+Subjek,Botol parfum,a luxury perfume bottle,botol parfum mewah
+Subjek,Serum skincare,a skincare serum bottle with dropper,botol serum skincare dengan pipet
+Subjek,Sneakers putih,a pair of clean white sneakers,sepasang sneakers putih bersih
+Subjek,Earbuds nirkabel,a pair of wireless earbuds with charging case,sepasang earbuds nirkabel dengan casing charger
+Subjek,Roti artisan,freshly baked artisan bread,roti artisan yang baru dipanggang
+Subjek,Nasi uduk & lauk,a plate of nasi uduk with fried egg and tempeh,sepiring nasi uduk dengan telur dan tempe
+Subjek,Mug keramik,handmade ceramic mugs,mug keramik buatan tangan
+Subjek,Outfit batik modern,a model wearing a modern batik blazer,model yang mengenakan blazer batik modern
+Subjek,Laptop & meja kerja,a laptop on a tidy desk with a notebook,laptop di atas meja rapi dengan buku catatan
+Subjek,Kucing lucu,a cute fluffy cat,seekor kucing berbulu yang lucu
+Subjek,Mobil modern,a sleek modern car,mobil modern yang elegan
+Subjek,Barista,a barista in an apron,seorang barista berapron
+Aksi,Dituang perlahan,being poured slowly with a gentle splash,dituang perlahan dengan percikan lembut
+Aksi,Diam (hero shot),standing still as a hero shot,diam di tempat sebagai hero shot
+Aksi,Berputar perlahan,slowly rotating,berputar perlahan
+Aksi,Melayang,floating in the air,melayang di udara
+Aksi,Dibuka (unboxing),being unboxed by hand,dibuka dengan tangan (unboxing)
+Aksi,Dipakai sehari-hari,being used naturally in daily life,dipakai secara natural dalam keseharian
+Aksi,Dipotong & disajikan,being sliced and served,dipotong dan disajikan
+Aksi,Percikan air,with a dynamic water splash,dengan percikan air yang dinamis
+Aksi,Uap mengepul,with rising steam,dengan uap yang mengepul
+Aksi,Berjalan percaya diri,walking confidently,berjalan dengan percaya diri
+Aksi,Tersenyum ke kamera,smiling at the camera,tersenyum ke kamera
+Aksi,Sebelum-sesudah,showing a before-and-after transformation,menampilkan transformasi sebelum dan sesudah
+Setting,Dapur minimalis,on a marble countertop in a minimal kitchen,di atas meja marmer di dapur minimalis
+Setting,Kafe hangat,in a cozy warm café,di sebuah kafe yang hangat dan nyaman
+Setting,Studio putih bersih,in a clean white studio,di studio putih yang bersih
+Setting,Permukaan hitam reflektif,on a reflective black surface,di atas permukaan hitam reflektif
+Setting,Meja kayu rustik,on a rustic wooden table,di atas meja kayu rustik
+Setting,Kamar mandi mewah,in a luxury bathroom,di kamar mandi mewah
+Setting,Pantai tropis,on a tropical beach,di pantai tropis
+Setting,Jalanan kota,on a city street,di jalanan kota
+Setting,Kantor modern,in a modern office,di kantor modern
+Setting,Taman hijau,in a lush green garden,di taman hijau yang rimbun
+Setting,Latar pastel polos,against a plain pastel background,dengan latar pastel polos
+Setting,Kamar tidur minimalis,in a minimalist bedroom,di kamar tidur minimalis
+Gaya Visual,Sinematik komersial,cinematic commercial,sinematik komersial
+Gaya Visual,Editorial mewah,luxury editorial,editorial mewah
+Gaya Visual,UGC natural,authentic UGC-style,UGC yang natural
+Gaya Visual,Sangat realistis,ultra realistic,sangat realistis
+Gaya Visual,Minimalis bersih,clean minimalist,minimalis dan bersih
+Gaya Visual,Artisan hangat,warm artisanal,artisan yang hangat
+Gaya Visual,Teknologi futuristik,sleek high-tech,teknologi futuristik yang ramping
+Gaya Visual,Dokumenter mini,mini-documentary,dokumenter mini
+Gaya Visual,Ceria & berwarna,playful and colorful,ceria dan penuh warna
+Gaya Visual,Gelap & dramatis,dark and moody,gelap dan dramatis
+Gaya Visual,Pastel lembut,soft pastel,pastel lembut
+Gaya Visual,Komersial makanan,appetizing commercial food,komersial makanan yang menggugah selera
+Cahaya,Cahaya pagi lembut,soft morning light,cahaya pagi yang lembut
+Cahaya,Golden hour,warm golden hour light,cahaya golden hour yang hangat
+Cahaya,Sorotan dramatis,dramatic spotlight,sorotan lampu dramatis
+Cahaya,Cahaya jendela alami,soft natural window light,cahaya alami dari jendela
+Cahaya,Studio softbox,bright diffused studio lighting,pencahayaan studio softbox yang merata
+Cahaya,Neon malam,neon night lighting,pencahayaan neon di malam hari
+Cahaya,Backlight hangat,warm backlight with a soft glow,backlight hangat dengan kilau lembut
+Cahaya,Mendung lembut,soft overcast daylight,cahaya siang mendung yang lembut
+Cahaya,Cahaya lilin,warm candlelight,cahaya lilin yang hangat
+Cahaya,Biru dingin,cool blue ambient light,cahaya ambient biru dingin
+Kamera,Close-up makro,"macro close-up, shallow depth of field","close-up makro, depth of field dangkal"
+Kamera,Slow push-in,slow push-in camera move,gerakan kamera mendekat perlahan (slow push-in)
+Kamera,Top-down / flat lay,top-down flat lay angle,sudut pandang dari atas (flat lay)
+Kamera,Handheld natural,handheld camera feel,kesan kamera genggam yang natural
+Kamera,Drone aerial,smooth drone aerial shot,pengambilan udara drone yang halus
+Kamera,Medium shot sejajar mata,eye-level medium shot,medium shot sejajar mata
+Kamera,Low angle,low-angle shot,sudut rendah (low angle)
+Kamera,Orbit perlahan,slow orbiting camera movement,gerakan kamera mengorbit perlahan
+Kamera,Lensa 85mm,shot on an 85mm lens,diambil dengan lensa 85mm
+Kamera,Wide shot,wide establishing shot,wide shot pembuka
+Rasio,9:16 (Reels/TikTok/Shorts),9:16 aspect ratio,rasio 9:16
+Rasio,4:5 (Feed Instagram),4:5 aspect ratio,rasio 4:5
+Rasio,1:1 (Feed/Marketplace),1:1 aspect ratio,rasio 1:1
+Rasio,16:9 (YouTube/Banner),16:9 aspect ratio,rasio 16:9
+Rasio,3:4 (Poster/Pinterest),3:4 aspect ratio,rasio 3:4
+Keterangan,Tanpa teks/logo,"no text, no watermark, no logo","tanpa teks, watermark, atau logo"
+Keterangan,Ruang kosong untuk teks,leave empty space for headline text,sisakan ruang kosong untuk teks judul
+Keterangan,Detail tinggi 4K,"high detail, 4k","detail tinggi, resolusi 4K"
+Keterangan,Palet warna hangat,warm color palette,palet warna hangat
+Keterangan,Palet warna pastel,soft pastel color palette,palet warna pastel lembut
+Keterangan,Tekstur realistis premium,premium realistic textures,tekstur realistis yang premium
+Keterangan,Slow motion,slow motion,gerakan lambat (slow motion)
+Keterangan,Klip singkat 6-8 detik,short 6-8 second clip,klip singkat 6-8 detik
+Negative Prompt,Umum,"blurry, low quality, distorted, text, watermark, logo","buram, kualitas rendah, terdistorsi, teks, watermark, logo"
+Negative Prompt,Produk,"blurry, distorted product, extra objects, cheap lighting, text, watermark","buram, produk terdistorsi, objek berlebih, pencahayaan murahan, teks, watermark"
+Negative Prompt,Orang / fashion,"bad anatomy, extra limbs, extra fingers, blurry, text, watermark","anatomi rusak, anggota badan berlebih, jari berlebih, buram, teks, watermark"
+Negative Prompt,Makanan,"messy plating, blurry, unappetizing colors, extra plates, text, watermark","penataan berantakan, buram, warna tidak menggugah selera, piring berlebih, teks, watermark"
+Negative Prompt,Video,"flicker, jitter, warped motion, extra hands, blur, text, watermark","berkedip, goyang, gerakan melengkung, tangan berlebih, buram, teks, watermark"
+Negative Prompt,Interior / properti,"distorted room, broken furniture, cluttered, blur, text, watermark","ruangan terdistorsi, furnitur rusak, berantakan, buram, teks, watermark"
